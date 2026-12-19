@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4f7ff">
+<title>La aventura de Jorge</title>
+<style>
+:root{
+  --ink:#23335b;--muted:#69799f;--blue:#4e9de8;--blue2:#dff1ff;--purple:#8d70e8;
+  --green:#55bd91;--yellow:#ffc95e;--pink:#f28aaa;--paper:#fff;
+  --shadow:0 14px 30px rgba(44,66,118,.12);--round:26px;
+}
+*{box-sizing:border-box}
+html{min-height:100%;background:#eef5ff}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:ui-rounded,"Trebuchet MS",system-ui,-apple-system,sans-serif;background:
+ radial-gradient(circle at 8% 8%,rgba(255,220,135,.34),transparent 20rem),
+ radial-gradient(circle at 92% 20%,rgba(177,218,255,.5),transparent 22rem),
+ linear-gradient(145deg,#f8fbff,#eef5ff 54%,#fdf5fa);}
+button{font:inherit;cursor:pointer;border:0;color:inherit}
+button:focus-visible{outline:4px solid #273f89;outline-offset:3px}
+.app{max-width:1120px;margin:auto;padding:18px 20px 34px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:17px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand-mark{width:54px;height:54px;border-radius:18px;background:linear-gradient(145deg,#ffda77,#ff9e75);display:grid;place-items:center;box-shadow:0 7px 0 #e98d69,0 12px 18px #f4b7a566;transform:rotate(-4deg);flex:none}
+.brand-mark svg{width:38px;height:38px}
+.brand h1{font-size:clamp(19px,3vw,27px);line-height:1.05;margin:0;font-weight:1000;letter-spacing:-.7px}
+.brand p{margin:4px 0 0;color:var(--muted);font-size:12px;font-weight:800;letter-spacing:.4px}
+.top-actions{display:flex;align-items:center;gap:9px}
+.pill{background:#fff;border:1px solid #e0e9fa;border-radius:999px;padding:9px 13px;box-shadow:0 5px 12px #34508010;font-size:13px;font-weight:900;display:flex;align-items:center;gap:7px}
+.icon-btn{width:43px;height:43px;border-radius:15px;background:#fff;border:1px solid #e2eafa;box-shadow:0 5px 12px #34508012;display:grid;place-items:center;font-size:20px}
+.icon-btn[aria-pressed="false"]{opacity:.55}
+.hero{position:relative;overflow:hidden;border-radius:34px;padding:25px 28px 27px;background:linear-gradient(115deg,#dff3ff 0%,#f2eaff 57%,#fff0d9 100%);box-shadow:var(--shadow);border:1px solid #fff;margin-bottom:21px;display:grid;grid-template-columns:1.35fr .65fr;align-items:center;min-height:228px}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.hero:before{width:260px;height:260px;right:80px;top:-150px;background:#fff9}
+.hero:after{width:190px;height:190px;right:-55px;bottom:-120px;background:#ffc96b66}
+.hero-copy{position:relative;z-index:1}
+.kicker{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#6577a4;font-weight:1000;margin:0 0 9px}
+.hero h2{font-size:clamp(29px,5vw,49px);line-height:1.02;letter-spacing:-1.8px;margin:0 0 10px;font-weight:1000;color:#293966}
+.hero h2 span{color:#8b68da}
+.hero p{margin:0;color:#56698e;font-size:15px;font-weight:700;max-width:510px;line-height:1.45}
+.hero-bubble{display:inline-flex;align-items:center;gap:7px;margin-top:16px;padding:9px 14px;border-radius:999px;background:#fff;color:#6e5aa9;font-weight:900;font-size:13px;box-shadow:0 5px 12px #6d62a21c}
+.mascot{position:relative;z-index:1;justify-self:center;width:min(100%,240px);filter:drop-shadow(0 12px 10px #546b9a2b);animation:bob 4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(1deg)}50%{transform:translateY(-8px) rotate(-1deg)}}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:0 2px 12px}
+.section-head h3{font-size:19px;margin:0;font-weight:1000;letter-spacing:-.4px}
+.section-head p{font-size:12px;font-weight:800;color:var(--muted);margin:0}
+.level-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.level-card{position:relative;overflow:hidden;text-align:left;border-radius:25px;padding:18px 18px 17px;min-height:202px;box-shadow:0 9px 18px #354d7c12;border:2px solid #ffffffcc;transition:transform .15s,box-shadow .15s;}
+.level-card:hover{transform:translateY(-4px);box-shadow:0 14px 22px #354d7c20}
+.level-card:active{transform:translateY(0) scale(.99)}
+.level-card.vowels{background:linear-gradient(145deg,#e9e0ff,#f6efff)}
+.level-card.numbers{background:linear-gradient(145deg,#dff4ff,#e8f8ff)}
+.level-card.name{background:linear-gradient(145deg,#ddf6e9,#f0fff5)}
+.level-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.level-label{font-size:11px;letter-spacing:1px;text-transform:uppercase;font-weight:1000;color:#7180a4}
+.level-emoji{font-size:30px;filter:drop-shadow(0 3px 0 #fff)}
+.level-card h4{margin:12px 0 4px;font-size:23px;font-weight:1000;letter-spacing:-.8px}
+.level-card p{margin:0;color:#647496;font-size:13px;line-height:1.35;font-weight:700;max-width:240px}
+.sample{display:flex;align-items:center;gap:5px;margin-top:12px;min-height:42px}
+.sample span{display:grid;place-items:center;font-weight:1000;color:#fff;text-shadow:0 2px 2px #27345a35;border-radius:12px;width:34px;height:37px;font-size:25px;box-shadow:inset 0 2px 1px #ffffff90,0 4px 0 #00000012}
+.vowels .sample span:nth-child(5n+1){background:#ee858e}.vowels .sample span:nth-child(5n+2){background:#f4b34f}.vowels .sample span:nth-child(5n+3){background:#55b989}.vowels .sample span:nth-child(5n+4){background:#5c9fe9}.vowels .sample span:nth-child(5n){background:#a084df}
+.numbers .sample span{background:#4f9bdc}.name .sample span{background:#55b987;font-size:21px}
+.play-cue{position:absolute;right:15px;bottom:15px;width:34px;height:34px;border-radius:12px;background:#ffffffb8;display:grid;place-items:center;font-size:17px}
+.extra-row{display:grid;grid-template-columns:1.4fr 1fr;gap:15px;margin-top:17px}
+.extra-card{display:flex;align-items:center;gap:14px;padding:14px 17px;border-radius:22px;background:#fff;border:1px solid #e5ebf8;box-shadow:0 7px 16px #354d7c0b;text-align:left;transition:.15s}
+.extra-card:hover{transform:translateY(-2px)}
+.extra-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:16px;background:#fff2d8;font-size:26px;flex:none}
+.extra-card strong{display:block;font-size:15px;font-weight:1000}.extra-card small{display:block;color:var(--muted);font-size:12px;font-weight:700;margin-top:3px}
+.listen-status{text-align:center;min-height:17px;margin:9px 0 0;color:#58769c;font-size:12px;font-weight:800}
+.footer-note{text-align:center;color:#8592ad;font-size:11px;font-weight:700;margin:12px 0 0}
+.writing-launcher{width:100%;display:flex;align-items:center;gap:16px;text-align:left;padding:18px 21px;margin:0 0 22px;border:2px solid #fff;border-radius:26px;background:linear-gradient(105deg,#e0f7ed 0%,#e7f2ff 54%,#f0e8ff 100%);box-shadow:0 10px 24px #426d9b20;transition:transform .15s,box-shadow .15s}
+.writing-launcher:hover{transform:translateY(-3px);box-shadow:0 15px 28px #426d9b28}
+.writing-launcher:active{transform:scale(.99)}
+.writing-launcher-icon{width:64px;height:64px;display:grid;place-items:center;border-radius:21px;background:#fff;font-size:37px;box-shadow:0 5px 12px #426d9b18;flex:none}
+.writing-launcher-copy{display:flex;flex-direction:column;gap:5px;min-width:0;flex:1}
+.writing-launcher-copy strong{font-size:clamp(19px,3vw,25px);font-weight:1000;color:#2e5277}
+.writing-launcher-copy small{font-size:13px;line-height:1.4;font-weight:750;color:#637895}
+.writing-launcher-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.writing-launcher-chips i{font-style:normal;padding:5px 9px;background:#ffffffd9;border:1px solid #fff;border-radius:999px;font-size:10px;font-weight:1000;color:#54708f}
+.writing-launcher-go{padding:12px 15px;background:linear-gradient(135deg,#42b98b,#66c9a0);border-radius:15px;color:#fff;font-size:12px;font-weight:1000;box-shadow:0 5px 0 #30966d;white-space:nowrap;flex:none}
+/* game screen */
+#gameScreen{display:none}
+.game-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 15px}
+.back-btn{background:#fff;border:1px solid #e2eafa;border-radius:14px;padding:10px 13px;font-weight:900;box-shadow:0 5px 12px #34508010}
+.game-title{flex:1;text-align:center}.game-title h2{font-size:clamp(21px,3.5vw,29px);margin:0;font-weight:1000}.game-title p{font-size:12px;color:var(--muted);font-weight:800;margin:3px 0 0}
+.progress-wrap{background:#fff;border:1px solid #e3ebf8;border-radius:17px;padding:10px 14px;margin-bottom:13px;box-shadow:0 5px 12px #34508008}
+.progress-meta{display:flex;justify-content:space-between;gap:10px;font-size:12px;font-weight:900;color:#7180a1;margin-bottom:7px}
+.progress-track{height:10px;border-radius:99px;background:#edf1fa;overflow:hidden}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#70cda7,#4b9fe5);border-radius:99px;transition:width .35s}
+.play-panel{background:#fff;border:1px solid #e6ecf7;border-radius:30px;box-shadow:var(--shadow);padding:clamp(18px,3vw,28px);min-height:405px;position:relative;overflow:hidden}
+.play-panel:before{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:#edf6ff;right:-100px;top:-120px;pointer-events:none}
+.task-kicker{position:relative;text-align:center;text-transform:uppercase;letter-spacing:1.6px;color:#8b91ad;font-size:11px;font-weight:1000;margin:0 0 7px}
+.task-title{position:relative;text-align:center;font-size:clamp(22px,4vw,31px);line-height:1.15;margin:0 0 8px;font-weight:1000;letter-spacing:-.6px}
+.task-sub{position:relative;text-align:center;margin:0 auto 17px;color:#73809e;font-weight:700;font-size:14px;max-width:540px}
+.speak-btn{display:flex;align-items:center;gap:8px;margin:0 auto 15px;padding:9px 14px;border-radius:999px;color:#526f9b;background:#eff6ff;font-weight:900;font-size:13px}
+.visual-zone{position:relative;display:flex;justify-content:center;align-items:center;min-height:145px;margin:7px auto 16px}
+.vowel-picture{width:150px;height:140px;border-radius:28px;background:linear-gradient(145deg,#fff4dc,#e7f6ff);display:grid;place-items:center;box-shadow:inset 0 0 0 2px #fff,0 8px 18px #42628b16}
+.vowel-picture svg{width:128px;height:128px;overflow:visible}
+.word-tag{position:absolute;left:50%;transform:translateX(-50%);bottom:-3px;background:#fff;border:1px solid #e8edf6;border-radius:999px;padding:6px 13px;font-weight:1000;font-size:13px;box-shadow:0 4px 10px #344e7e12;white-space:nowrap}
+.object-tray{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:9px;max-width:590px;margin:0 auto 18px;min-height:115px;padding:14px;background:linear-gradient(145deg,#f7fbff,#f0f7ff);border:2px dashed #d8e5f7;border-radius:23px}
+.count-object{width:48px;height:48px;display:grid;place-items:center;font-size:34px;filter:drop-shadow(0 3px 1px #53617b20);animation:pop .28s ease both}
+@keyframes pop{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
+.zero-message{font-weight:1000;color:#8b91ad;font-size:18px;background:#fff;border-radius:17px;padding:15px 24px}
+.choices{position:relative;display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:14px auto 0;max-width:680px}
+.choice{min-width:88px;min-height:78px;padding:9px 16px;border-radius:20px;background:linear-gradient(145deg,#f2f7ff,#eaf2ff);border:2px solid #e0e9f7;box-shadow:0 6px 0 #d8e3f2;color:#3b5e91;font-size:clamp(30px,5vw,43px);font-weight:1000;transition:.12s;display:grid;place-items:center}
+.choice:hover{transform:translateY(-3px)}.choice:active{transform:translateY(3px);box-shadow:0 2px 0 #d8e3f2}
+.choice.correct{background:linear-gradient(145deg,#dff8e9,#c7f1dc);border-color:#78d0a1;box-shadow:0 6px 0 #a4dfbd;color:#20845a}
+.choice.wrong{animation:shake .3s;background:#fff0f1;border-color:#f3b2bc;box-shadow:0 6px 0 #f5d3d8;color:#b54a5d}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.letter-tiles{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:590px;margin:0 auto}
+.tile{width:65px;height:70px;border-radius:17px;background:linear-gradient(145deg,#fff6db,#ffe8b6);border:2px solid #f9d88a;box-shadow:0 5px 0 #eecb7e;color:#9e6a1d;font-size:37px;font-weight:1000}
+.tile.used{opacity:.24;transform:scale(.88);pointer-events:none}
+.name-slots{display:flex;justify-content:center;gap:8px;margin:4px auto 19px}
+.name-slot{width:52px;height:58px;border-radius:15px;border:2px dashed #cfd9ea;background:#f7faff;display:grid;place-items:center;color:#d3dcec;font-size:29px;font-weight:1000}
+.name-slot.filled{border:2px solid #9cd9b7;background:#e6f9ee;color:#2b9863;box-shadow:inset 0 -3px 0 #c5ebd5}
+.feedback{min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;margin:15px auto 0;font-size:15px;font-weight:1000;color:#6580a4}
+.feedback.good{color:#219467}.feedback.bad{color:#c45d6e}
+.next-row{display:flex;justify-content:center;margin-top:8px}
+.next-btn,.primary-btn{padding:13px 22px;border-radius:16px;background:linear-gradient(145deg,#69c99c,#43ad82);color:white;font-weight:1000;box-shadow:0 6px 0 #31946d,0 11px 18px #4cb98a30;min-width:170px;display:none}
+.next-btn.show{display:block}.primary-btn{display:inline-block}
+.complete{display:none;text-align:center;padding:28px 15px 20px;position:relative;z-index:1}
+.complete.show{display:block}.complete .cup{font-size:72px;filter:drop-shadow(0 8px 5px #e1b34e50)}.complete h3{font-size:clamp(27px,4vw,38px);margin:8px 0;color:#3d6191}.complete p{font-size:15px;color:#71809e;font-weight:800;margin:0 auto 18px;max-width:430px;line-height:1.5}
+.complete-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.secondary-btn{padding:12px 18px;border-radius:15px;background:#edf4ff;color:#5172a3;font-weight:1000}
+/* little illustrations */
+.doodle{width:100%;height:100%}
+.hidden{display:none!important}
+@media(max-width:760px){.app{padding:13px 13px 25px}.hero{grid-template-columns:1fr .45fr;padding:20px 18px;min-height:190px}.mascot{width:145px}.level-grid{gap:10px}.level-card{padding:14px;min-height:190px}.level-card h4{font-size:19px}.level-card p{font-size:12px}.sample span{width:28px;height:31px;font-size:21px}.extra-row{gap:10px}.extra-card{padding:12px}.extra-icon{width:40px;height:40px}}
+@media(max-width:560px){.app{padding:10px 10px 22px}.writing-launcher{gap:10px;padding:13px;border-radius:21px;flex-wrap:wrap}.writing-launcher-icon{width:48px;height:48px;border-radius:15px;font-size:28px}.writing-launcher-copy{flex-basis:calc(100% - 70px)}.writing-launcher-copy small{font-size:11px}.writing-launcher-chips{gap:4px}.writing-launcher-chips i{font-size:9px;padding:4px 7px}.writing-launcher-go{margin-left:auto;padding:10px 13px}.brand-mark{width:45px;height:45px}.brand p{font-size:10px}.top-actions{gap:6px}.pill{font-size:11px;padding:8px 10px}.icon-btn{width:38px;height:38px;border-radius:13px}.hero{grid-template-columns:1fr .34fr;padding:18px 15px;border-radius:25px;min-height:170px}.hero h2{font-size:30px}.hero p{font-size:12px}.hero-bubble{font-size:11px;padding:7px 10px}.mascot{width:112px}.section-head{align-items:start;flex-direction:column;gap:3px}.level-grid{grid-template-columns:1fr;gap:9px}.level-card{min-height:unset;padding:14px 15px 13px}.level-card h4{margin:7px 0 3px;font-size:20px}.level-card p{max-width:75%}.sample{margin-top:8px}.sample span{width:30px;height:32px}.level-emoji{font-size:25px}.play-cue{right:12px;bottom:12px}.extra-row{grid-template-columns:1fr}.game-head{align-items:center}.game-title h2{font-size:18px}.game-title p{font-size:10px}.back-btn{padding:9px 10px;font-size:12px}.play-panel{padding:17px 13px;border-radius:24px;min-height:420px}.task-title{font-size:23px}.task-sub{font-size:12px}.visual-zone{min-height:130px}.vowel-picture{width:132px;height:124px}.vowel-picture svg{width:112px;height:112px}.object-tray{gap:5px;padding:10px;min-height:95px}.count-object{width:37px;height:40px;font-size:28px}.choice{min-width:72px;min-height:68px;padding:7px 12px;border-radius:17px}.tile{width:53px;height:59px;font-size:31px}.name-slot{width:44px;height:50px;font-size:25px}.progress-wrap{padding:9px 11px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
+
+/* Mundo adicional: Mis primeras letras (optimizado para stylus y pantalla táctil) */
+.extra-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+#writingScreen{display:none;max-width:1100px;margin:0 auto;padding-bottom:28px}
+.w-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 17px}
+.w-top-title{flex:1;text-align:center;min-width:0}
+.w-top-title h2{margin:0;font-size:clamp(21px,3.5vw,30px);font-weight:1000;letter-spacing:-.7px}
+.w-top-title p{margin:3px 0 0;color:#74819e;font-size:12px;font-weight:800}
+.w-btn{border:0;border-radius:15px;padding:11px 15px;background:#fff;color:#345176;font-weight:1000;box-shadow:0 5px 12px #34508012;border:1px solid #e2eafa;min-height:44px}
+.w-btn:active{transform:scale(.98)}
+.w-btn.primary{background:linear-gradient(135deg,#368ed2,#6ab9e8);color:white;border-color:#368ed2;box-shadow:0 5px 0 #2877b9}
+.w-btn.green{background:linear-gradient(135deg,#47b98c,#7ad1a8);color:#fff;border-color:#47b98c;box-shadow:0 5px 0 #329b72}
+.w-btn.purple{background:linear-gradient(135deg,#9474df,#b59aef);color:white;border-color:#9474df;box-shadow:0 5px 0 #7e60c8}
+.w-menu-hero{background:linear-gradient(120deg,#e4f5ff,#f0eaff 55%,#fff2dd);border:1px solid #fff;border-radius:28px;padding:clamp(18px,3vw,28px);box-shadow:var(--shadow);display:grid;grid-template-columns:1fr auto;align-items:center;gap:18px;margin-bottom:18px}
+.w-menu-hero h3{font-size:clamp(25px,4vw,38px);line-height:1.04;margin:0 0 8px;font-weight:1000;letter-spacing:-1px;color:#2d4272}
+.w-menu-hero p{margin:0;color:#657697;font-size:14px;font-weight:750;line-height:1.45;max-width:620px}
+.w-hero-art{font-size:clamp(60px,9vw,92px);filter:drop-shadow(0 8px 6px #6686a533);padding:0 12px}
+.w-level-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.w-level-card{border:2px solid #fff;border-radius:25px;padding:20px;text-align:left;min-height:214px;box-shadow:0 10px 20px #354d7c13;transition:transform .15s;position:relative;overflow:hidden}
+.w-level-card:active{transform:scale(.99)}
+.w-level-card.road{background:linear-gradient(145deg,#e7f7ed,#f4fff7)}
+.w-level-card.number{background:linear-gradient(145deg,#e3f2ff,#f1f8ff)}
+.w-level-card.vowel-write{background:linear-gradient(145deg,#f0e8ff,#fbf5ff)}
+.w-level-card.name-write{background:linear-gradient(145deg,#fff0e3,#fff8ef)}
+.w-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.w-card-kicker{font-size:11px;text-transform:uppercase;letter-spacing:1.2px;font-weight:1000;color:#7585a4}
+.w-card-icon{font-size:34px}
+.w-level-card h3{font-size:clamp(22px,3vw,28px);margin:8px 0 5px;font-weight:1000;letter-spacing:-.6px}
+.w-level-card p{margin:0;max-width:440px;color:#627492;font-size:13px;font-weight:750;line-height:1.4}
+.w-card-samples{display:flex;gap:7px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.w-card-samples span{display:grid;place-items:center;min-width:34px;height:38px;padding:0 8px;border-radius:11px;background:#ffffffc9;border:1px solid #ffffff;color:#3c6d86;font-size:24px;font-weight:1000;box-shadow:0 4px 8px #34508010}
+.w-card-footer{display:flex;align-items:center;gap:8px;margin-top:13px;color:#647696;font-size:12px;font-weight:900}
+.w-mini-progress{height:8px;border-radius:99px;background:#ffffffb8;overflow:hidden;flex:1;min-width:50px}
+.w-mini-progress span{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#64c49b,#4f9fdf)}
+.w-menu-note{margin:17px 4px 0;text-align:center;color:#7d89a3;font-size:12px;font-weight:750;line-height:1.45}
+.w-play-head{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;margin-bottom:12px}
+.w-task-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 8px;color:#7886a1;font-size:12px;font-weight:950}
+.w-progress{height:11px;border-radius:99px;background:#eaf0f8;overflow:hidden;border:1px solid #e0e9f4}
+.w-progress span{display:block;width:0;height:100%;border-radius:99px;background:linear-gradient(90deg,#6bcea5,#4c9fe4);transition:width .2s}
+.w-play-card{background:#fff;border:1px solid #e5edf8;border-radius:28px;box-shadow:var(--shadow);padding:clamp(13px,2.6vw,25px);}
+.w-instruction{text-align:center;text-transform:uppercase;font-size:10px;letter-spacing:1.4px;font-weight:1000;color:#8b96ad;margin:0 0 6px}
+.w-prompt-title{text-align:center;font-size:clamp(23px,4vw,34px);line-height:1.1;letter-spacing:-.7px;margin:0 0 6px;font-weight:1000;color:#2e416e}
+.w-prompt-sub{text-align:center;color:#74819c;font-size:13px;font-weight:750;line-height:1.4;margin:0 auto 13px;max-width:650px}
+.w-tools{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:0 auto 10px}
+.w-tools .w-btn{font-size:12px;padding:9px 12px;min-height:40px}
+.w-board-wrap{position:relative;width:100%;max-width:100%;margin:0 auto;border-radius:21px;overflow:hidden;background:linear-gradient(180deg,#f6fbff,#eff7ff);border:2px solid #e2edf8;box-shadow:inset 0 2px 8px #52739a0c}
+#traceBoard{display:block;width:100%;height:clamp(250px,43vh,410px);min-height:250px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair}
+#traceBoard .road-edge{fill:none;stroke:#34445d;stroke-width:96;stroke-linecap:round;stroke-linejoin:round}
+#traceBoard .road-fill{fill:none;stroke:#fff;stroke-width:84;stroke-linecap:round;stroke-linejoin:round}
+#traceBoard .road-center{fill:none;stroke:#f4c45e;stroke-width:6;stroke-dasharray:4 22;stroke-linecap:round;stroke-linejoin:round}
+#traceBoard .guide-edge{fill:none;stroke:#b9c9dc;stroke-width:94;stroke-linecap:round;stroke-linejoin:round}
+#traceBoard .guide-fill{fill:none;stroke:#fff;stroke-width:82;stroke-linecap:round;stroke-linejoin:round}
+#traceBoard .guide-center{fill:none;stroke:#e9a83e;stroke-width:6;stroke-dasharray:4 19;stroke-linecap:round;stroke-linejoin:round}
+#traceBoard .guide-edge.done{stroke:#9dd7ba}
+#traceBoard .guide-fill.done{stroke:#f4fff8}
+#traceBoard .guide-center.done{stroke:#5bb98e}
+#traceBoard .ink{fill:none;stroke:#249aca;stroke-width:16;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;filter:drop-shadow(0 2px 1px #225e8420)}
+#traceBoard .start-pulse{fill:#50c58b;stroke:#fff;stroke-width:7;filter:drop-shadow(0 3px 4px #245d4235)}
+#traceBoard .end-dot{fill:#fff;stroke:#ec9a48;stroke-width:7}
+#traceBoard .board-label{font-size:22px;font-weight:1000;fill:#788aa4;letter-spacing:1px}
+#traceBoard .demo-dot{fill:#f18453;stroke:#fff;stroke-width:5;filter:drop-shadow(0 3px 3px #35506b55);pointer-events:none}
+#traceBoard.compact .guide-edge{stroke-width:50}
+#traceBoard.compact .guide-fill{stroke-width:40}
+#traceBoard.compact .guide-center{stroke-width:4;stroke-dasharray:4 15}
+#traceBoard.compact .ink{stroke-width:10}
+.w-feedback{min-height:45px;display:flex;align-items:center;justify-content:center;text-align:center;margin:10px auto 4px;padding:8px 12px;border-radius:15px;background:#f4f8fd;color:#667795;font-size:13px;font-weight:900;line-height:1.35}
+.w-feedback.good{background:#e8f8ef;color:#26845a}
+.w-feedback.tip{background:#fff5e4;color:#a56b20}
+.w-next-row{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:10px}
+.w-next-row .w-btn{min-width:150px}
+.w-complete{background:linear-gradient(140deg,#e8f8ef,#eff6ff,#f8efff);border:1px solid #fff;border-radius:28px;box-shadow:var(--shadow);text-align:center;padding:clamp(24px,5vw,42px);}
+.w-complete .big-cup{font-size:66px;line-height:1.1}
+.w-complete h3{font-size:clamp(25px,4vw,36px);margin:9px 0 5px;font-weight:1000;color:#344a77}
+.w-complete p{color:#687b9d;font-weight:750;line-height:1.45;max-width:560px;margin:0 auto 18px}
+.w-complete-actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
+.w-hidden{display:none!important}
+@media(max-width:760px){.extra-row{grid-template-columns:1fr}.w-level-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.w-menu-hero{grid-template-columns:1fr auto}.w-level-card{min-height:185px}.w-topbar{gap:7px}.w-btn{padding:10px 11px}.w-play-head{grid-template-columns:1fr auto}#traceBoard{height:clamp(230px,42vh,360px)}}
+@media(max-width:430px){.w-level-grid{grid-template-columns:1fr}.w-menu-hero{grid-template-columns:1fr}.w-hero-art{display:none}.w-top-title h2{font-size:19px}.w-top-title p{font-size:10px}.w-topbar>.w-btn{font-size:12px;padding:9px}.w-tools{gap:6px}.w-tools .w-btn{font-size:11px;padding:8px 9px}}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64"><path d="M32 5 39 22 57 23 43 35 47 53 32 43 17 53 21 35 7 23 25 22Z" fill="#fff" stroke="#dc824a" stroke-width="3" stroke-linejoin="round"/><circle cx="26" cy="30" r="2.5" fill="#704e6b"/><circle cx="38" cy="30" r="2.5" fill="#704e6b"/><path d="M27 36 Q32 41 37 36" fill="none" stroke="#704e6b" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </div>
+      <div><h1>La aventura de Jorge</h1><p>APRENDE · JUEGA · DESCUBRE</p></div>
+    </div>
+    <div class="top-actions">
+      <div class="pill" title="Estrellas ganadas"><span>⭐</span><span id="starTotal">0</span></div>
+      <button class="icon-btn" id="soundToggle" aria-label="Activar o desactivar sonidos" aria-pressed="true">🔊</button>
+    </div>
+  </header>
+
+  <main id="homeScreen">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="kicker">¡Hola, campeón!</p>
+        <h2>¿Listo para <span>jugar</span>?</h2>
+        <p>Vamos a descubrir vocales, contar cosas y armar tu nombre. ¡Cada reto te regala una estrella!</p>
+        <div class="hero-bubble">✨ Tú puedes, Jorge</div>
+      </div>
+      <div class="mascot" aria-hidden="true">
+        <svg viewBox="0 0 250 220" role="img">
+          <defs><linearGradient id="foxBody" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#ffc66c"/><stop offset="1" stop-color="#f28c65"/></linearGradient><linearGradient id="book" x1="0" x2="1"><stop stop-color="#7eb8f4"/><stop offset="1" stop-color="#9c7be8"/></linearGradient></defs>
+          <ellipse cx="127" cy="195" rx="82" ry="13" fill="#8aa6ce" opacity=".25"/>
+          <path d="M54 72 39 25 Q38 15 49 20 L85 44 Q125 17 164 43 L201 20 Q212 15 210 29 L199 79 Q218 111 201 148 Q184 183 127 183 Q70 183 49 146 Q29 111 54 72Z" fill="url(#foxBody)" stroke="#d8795c" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M55 60 49 32 77 52 M174 52 201 31 192 66" fill="#ef9274" stroke="#d8795c" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M78 98 Q83 71 106 78 Q122 84 119 104 Q111 120 91 115 Q75 112 78 98Z" fill="#fff"/><path d="M137 101 Q139 78 160 77 Q180 80 178 101 Q174 119 153 117 Q137 116 137 101Z" fill="#fff"/>
+          <ellipse cx="101" cy="99" rx="6" ry="9" fill="#31415f"/><ellipse cx="156" cy="98" rx="6" ry="9" fill="#31415f"/><circle cx="103" cy="96" r="2.5" fill="#fff"/><circle cx="158" cy="95" r="2.5" fill="#fff"/>
+          <path d="M112 124 Q125 135 139 123 Q142 138 126 143 Q113 142 112 124Z" fill="#9b4c59"/><ellipse cx="126" cy="124" rx="7" ry="5" fill="#5a4058"/>
+          <path d="M83 157 Q124 170 168 156 L173 190 Q127 207 79 190Z" fill="#5c9fdb" stroke="#397ab9" stroke-width="4"/><path d="M104 163 126 179 149 162" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+          <path d="M37 139 Q19 130 16 145 Q12 160 32 166 L66 160" fill="url(#foxBody)" stroke="#d8795c" stroke-width="4" stroke-linecap="round"/><path d="M186 143 Q213 125 224 142 Q232 159 207 170 L184 164" fill="url(#foxBody)" stroke="#d8795c" stroke-width="4" stroke-linecap="round"/>
+          <path d="M92 184 82 207 Q82 215 102 213 L123 210 126 188 M158 185 169 207 Q172 215 151 214 L130 211 129 188" fill="#f2a16e" stroke="#d8795c" stroke-width="3"/>
+          <path d="M81 34 Q95 4 133 11 Q163 13 174 38 L165 45 Q122 28 88 48Z" fill="#fff" stroke="#d5e4f5" stroke-width="3"/><path d="M90 36 Q114 5 157 19 L166 39 Q125 26 91 47Z" fill="#8d73dc"/><circle cx="162" cy="18" r="11" fill="#fff"/>
+          <g transform="translate(14 177) rotate(-9)"><path d="M0 0 Q18 -8 36 0 V28 Q18 19 0 28Z" fill="url(#book)" stroke="#5b79bc" stroke-width="2"/><path d="M36 0 Q54 -8 72 0 V28 Q54 19 36 28Z" fill="#e9b7dc" stroke="#b97eaf" stroke-width="2"/><path d="M36 0 V28" stroke="#fff" stroke-width="2"/></g>
+          <path d="M223 58 228 69 240 70 231 78 234 90 223 83 212 90 215 78 206 70 218 69Z" fill="#ffd36a" stroke="#e7ad3e" stroke-width="2"/>
+        </svg>
+      </div>
+    </section>
+
+    <button class="writing-launcher" id="openWriting">
+      <span class="writing-launcher-icon">✏️</span>
+      <span class="writing-launcher-copy"><strong>¡Aprende a escribir!</strong><small>4 niveles para preparar tu mano, trazar números, vocales y escribir JORGE.</small><span class="writing-launcher-chips"><i>1 · Caminos</i><i>2 · Números</i><i>3 · Vocales</i><i>4 · JORGE</i></span></span>
+      <span class="writing-launcher-go">JUGAR ▶</span>
+    </button>
+
+    <div class="section-head"><h3>Elige tu aventura</h3><p>Escoge un mundo para comenzar</p></div>
+    <section class="level-grid" aria-label="Mundos de aprendizaje">
+      <button class="level-card vowels" data-level="vowels">
+        <div class="level-top"><span class="level-label">Mundo 1</span><span class="level-emoji">🌈</span></div>
+        <h4>Las vocales</h4><p>Escucha su sonido y encuentra la vocal correcta.</p>
+        <div class="sample" aria-hidden="true"><span>A</span><span>E</span><span>I</span><span>O</span><span>U</span></div><span class="play-cue">▶</span>
+      </button>
+      <button class="level-card numbers" data-level="numbers">
+        <div class="level-top"><span class="level-label">Mundo 2</span><span class="level-emoji">🎈</span></div>
+        <h4>Los números</h4><p>Cuenta, reconoce los números y juega con cantidades.</p>
+        <div class="sample" aria-hidden="true"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span></div><span class="play-cue">▶</span>
+      </button>
+      <button class="level-card name" data-level="name">
+        <div class="level-top"><span class="level-label">Mundo 3</span><span class="level-emoji">🧩</span></div>
+        <h4>Mi nombre: JORGE</h4><p>Reconoce las letras y arma tu nombre en orden.</p>
+        <div class="sample" aria-hidden="true"><span>J</span><span>O</span><span>R</span><span>G</span><span>E</span></div><span class="play-cue">▶</span>
+      </button>
+    </section>
+    <section class="extra-row">
+      <button class="extra-card" data-level="mix"><span class="extra-icon">🏆</span><span><strong>Reto de campeones</strong><small>Un poquito de todo: vocales, números y JORGE.</small></span><span style="margin-left:auto;font-size:21px">➜</span></button>
+      <button class="extra-card" id="freeListen"><span class="extra-icon" style="background:#f2eaff">🔊</span><span><strong>Escuchar y repetir</strong><small>Practica los sonidos a tu propio ritmo.</small></span><span style="margin-left:auto;font-size:21px">➜</span></button>
+    </section>
+    <p class="listen-status" id="listenStatus" aria-live="polite"></p>
+    <p class="footer-note">Consejo: juega acompañado. ¡Lo importante es intentar y divertirse!</p>
+  </main>
+
+  <main id="gameScreen">
+    <div class="game-head">
+      <button class="back-btn" id="backHome">← Inicio</button>
+      <div class="game-title"><h2 id="gameTitle">Mundo de las vocales</h2><p id="gameSubtitle">¡Vamos con el primer reto!</p></div>
+      <div class="pill">⭐ <span id="gameStars">0</span></div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-meta"><span id="progressLabel">Reto 1 de 5</span><span id="progressPercent">0%</span></div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+    <section class="play-panel" id="playPanel">
+      <p class="task-kicker" id="taskKicker">Escucha y encuentra</p>
+      <h3 class="task-title" id="taskTitle">¿Con qué vocal empieza?</h3>
+      <p class="task-sub" id="taskSub">Mira el dibujo y elige la respuesta.</p>
+      <button class="speak-btn" id="repeatPrompt">🔊 Escuchar otra vez</button>
+      <div class="visual-zone" id="visualZone"></div>
+      <div id="choiceZone"></div>
+      <div class="feedback" id="feedback" aria-live="polite">Toca una respuesta para continuar.</div>
+      <div class="next-row"><button class="next-btn" id="nextBtn">Siguiente reto →</button></div>
+    </section>
+    <section class="complete" id="completePanel">
+      <div class="cup">🏆</div><h3>¡Lo lograste, Jorge!</h3>
+      <p id="completeText">Terminaste todos los retos. ¡Cada intento te hace aprender más!</p>
+      <div class="complete-actions"><button class="primary-btn" id="againBtn">Jugar otra vez</button><button class="secondary-btn" id="homeBtn">Volver al inicio</button></div>
+    </section>
+  </main>
+
+  <main id="writingScreen" aria-label="Mis primeras letras">
+    <header class="w-topbar">
+      <button class="w-btn" id="writeBackHome">← Inicio</button>
+      <div class="w-top-title"><h2>✏️ Mis primeras letras</h2><p>Primero el movimiento, después la escritura</p></div>
+      <button class="w-btn" id="writeSound" aria-pressed="true" aria-label="Activar o desactivar voz y sonidos">🔊</button>
+    </header>
+
+    <section id="writeMenu">
+      <div class="w-menu-hero">
+        <div><h3>¡Vamos a aprender a escribir!</h3><p>Son cuatro niveles para avanzar poco a poco: primero caminos, después números, vocales y al final tu nombre. Usa tu dedo o stylus. No hay reloj, vidas ni respuestas malas.</p></div>
+        <div class="w-hero-art" aria-hidden="true">🚗⭐</div>
+      </div>
+      <div class="w-level-grid">
+        <button class="w-level-card road" id="launchRoads">
+          <div class="w-card-top"><span class="w-card-kicker">Nivel 1 · Preparar la mano</span><span class="w-card-icon">🛣️</span></div>
+          <h3>Caminos y formas</h3><p>Recorre líneas, curvas, olas, zigzag, resortes y esquinas. El carrito te espera en la meta.</p>
+          <div class="w-card-samples"><span>—</span><span>∿</span><span>〰</span><span>⌜</span><span>〽</span></div>
+          <div class="w-card-footer"><strong id="roadCount">0 de 8</strong><div class="w-mini-progress"><span id="roadMiniFill"></span></div><span>⭐</span></div>
+        </button>
+        <button class="w-level-card number" id="launchNumbers">
+          <div class="w-card-top"><span class="w-card-kicker">Nivel 2 · Primeros números</span><span class="w-card-icon">🔢</span></div>
+          <h3>Traza los números</h3><p>Del 0 al 9, con el 10 como reto especial. Mira el punto de inicio y sigue la guía paso a paso.</p>
+          <div class="w-card-samples"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>…</span></div>
+          <div class="w-card-footer"><strong id="numberCount">0 de 11</strong><div class="w-mini-progress"><span id="numberMiniFill"></span></div><span>⭐</span></div>
+        </button>
+        <button class="w-level-card vowel-write" id="launchVowels">
+          <div class="w-card-top"><span class="w-card-kicker">Nivel 3 · Las vocales</span><span class="w-card-icon">🌈</span></div>
+          <h3>Traza A E I O U</h3><p>Primero las vocales mayúsculas y después las minúsculas, siguiendo cada trazo.</p>
+          <div class="w-card-samples"><span>A</span><span>E</span><span>I</span><span>O</span><span>U</span></div>
+          <div class="w-card-footer"><strong id="vowelCount">0 de 10</strong><div class="w-mini-progress"><span id="vowelMiniFill"></span></div><span>⭐</span></div>
+        </button>
+        <button class="w-level-card name-write" id="launchName">
+          <div class="w-card-top"><span class="w-card-kicker">Nivel 4 · Mi nombre</span><span class="w-card-icon">🏁</span></div>
+          <h3>Escribe JORGE</h3><p>Practica cada letra de tu nombre y termina escribiéndolo completo.</p>
+          <div class="w-card-samples"><span>J</span><span>O</span><span>R</span><span>G</span><span>E</span></div>
+          <div class="w-card-footer"><strong id="nameCount">0 de 6</strong><div class="w-mini-progress"><span id="nameMiniFill"></span></div><span>⭐</span></div>
+        </button>
+      </div>
+      <p class="w-menu-note">Sugerencia para un adulto: empieza con 5 minutos. Primero puede recorrer los caminos con el dedo; después, con el stylus. Termina antes de que se canse.</p>
+    </section>
+
+    <section id="writePlay" class="w-hidden">
+      <div class="w-play-head">
+        <button class="w-btn" id="writeBackMenu">← Niveles</button>
+        <div class="w-top-title"><h2 id="writeLevelTitle">Nivel 1 · Caminos</h2><p id="writeLevelSubtitle">Sigue el camino hasta la meta</p></div>
+        <button class="w-btn" id="writeReplay">↻ Repetir</button>
+      </div>
+      <div class="w-task-meta"><span id="writeTaskCount">Camino 1 de 8</span><span id="writeTaskPercent">0%</span></div>
+      <div class="w-progress"><span id="writeProgressFill"></span></div>
+      <section class="w-play-card">
+        <p class="w-instruction" id="writeInstruction">Empieza en el punto verde</p>
+        <h3 class="w-prompt-title" id="writePromptTitle">Camino recto</h3>
+        <p class="w-prompt-sub" id="writePromptSub">Lleva el carrito hasta la bandera siguiendo la línea.</p>
+        <div class="w-tools">
+          <button class="w-btn" id="writeListen">🔊 Escuchar</button>
+          <button class="w-btn" id="writeDemo">👀 Ver recorrido</button>
+          <button class="w-btn" id="writeClear">🧽 Borrar trazo</button>
+        </div>
+        <div class="w-board-wrap">
+          <svg id="traceBoard" viewBox="0 0 800 340" role="img" aria-label="Zona para trazar con el dedo o stylus" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+        <div id="writeFeedback" class="w-feedback" aria-live="polite">Empieza en el punto verde y sigue la guía.</div>
+        <div class="w-next-row"><button class="w-btn primary" id="writeNext" disabled>Continuar →</button></div>
+      </section>
+    </section>
+
+    <section id="writeComplete" class="w-complete w-hidden">
+      <div class="big-cup" id="writeCompleteIcon">🏁</div>
+      <h3 id="writeCompleteTitle">¡Lo conseguiste!</h3>
+      <p id="writeCompleteText">Completaste todos los caminos. ¡Tu mano está aprendiendo!</p>
+      <div class="w-complete-actions">
+        <button class="w-btn primary" id="writeCompleteNext">Ir al siguiente nivel →</button>
+        <button class="w-btn" id="writeCompleteMenu">Volver a los niveles</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+/* Voz compartida: evita cancelar cada frase y reanuda el motor de voz en tabletas. */
+window.JorgeVoice = (() => {
+  let token = 0;
+  let active = false;
+  let activeHandlers = null;
+
+  function supported() {
+    return !!(window.speechSynthesis && typeof window.SpeechSynthesisUtterance === 'function');
+  }
+  function stop() {
+    const previous = activeHandlers;
+    token++;
+    active = false;
+    activeHandlers = null;
+    if (supported()) {
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+    }
+    if (previous && typeof previous.onStop === 'function') {
+      try { previous.onStop(); } catch (e) {}
+    }
+  }
+  function say(text, options = {}) {
+    if (!supported()) return { ok: false, reason: 'unsupported' };
+    const synth = window.speechSynthesis;
+    stop();
+    const myToken = ++token;
+    active = true;
+    activeHandlers = options;
+
+    try {
+      const utterance = new SpeechSynthesisUtterance(String(text));
+      const voices = synth.getVoices ? synth.getVoices() : [];
+      const voice = voices.find(v => /^es(-MX|-US|-419)?$/i.test(v.lang))
+        || voices.find(v => /^es([_-]|$)/i.test(v.lang))
+        || voices.find(v => /spanish|español/i.test(v.name));
+      utterance.lang = voice ? voice.lang : (options.lang || 'es-MX');
+      if (voice) utterance.voice = voice;
+      utterance.rate = options.rate || 0.84;
+      utterance.pitch = options.pitch || 1.05;
+      utterance.volume = 1;
+
+      const finish = (kind, event) => {
+        if (myToken !== token) return;
+        active = false;
+        activeHandlers = null;
+        const callback = kind === 'end' ? options.onEnd : options.onError;
+        if (typeof callback === 'function') {
+          try { callback(event); } catch (e) {}
+        }
+      };
+      utterance.onstart = event => {
+        if (myToken === token && typeof options.onStart === 'function') {
+          try { options.onStart(event); } catch (e) {}
+        }
+      };
+      utterance.onend = event => finish('end', event);
+      utterance.onerror = event => finish('error', event);
+
+      synth.speak(utterance);
+      // Algunos navegadores móviles dejan el motor pausado después de una cancelación.
+      try { synth.resume(); } catch (e) {}
+      window.setTimeout(() => {
+        if (myToken === token && synth.paused) {
+          try { synth.resume(); } catch (e) {}
+        }
+      }, 180);
+      return { ok: true };
+    } catch (error) {
+      active = false;
+      activeHandlers = null;
+      return { ok: false, reason: 'error' };
+    }
+  }
+  function isActive() {
+    if (!supported()) return false;
+    const synth = window.speechSynthesis;
+    return active || !!(synth.speaking || synth.pending);
+  }
+  return { say, stop, isActive, supported };
+})();
+</script>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+let soundOn=true, currentLevel='vowels', round=0, totalRounds=5, stars=0, currentTask=null, answered=false, nameProgress=0, nameTiles=[], usedNameTiles=[];
+let totalStars=0;
+try{totalStars=Number(localStorage.getItem('jorgeAventuraStars')||0)||0}catch(e){}
+$('starTotal').textContent=totalStars;
+const vowels=[
+ {letter:'A',word:'AVIÓN',speak:'A de avión',icon:'plane',color:'#f0a34d'},
+ {letter:'E',word:'ELEFANTE',speak:'E de elefante',icon:'elephant',color:'#67a8d8'},
+ {letter:'I',word:'IMÁN',speak:'I de imán',icon:'magnet',color:'#68b991'},
+ {letter:'O',word:'OSO',speak:'O de oso',icon:'bear',color:'#be8bdb'},
+ {letter:'U',word:'UVAS',speak:'U de uvas',icon:'grapes',color:'#9d83d9'}
+];
+const numberWords=['cero','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez'];
+const countEmojis=['🍎','⭐','🎈','🐠','🎁','🧸','🍓','🚗','🦋','⚽','🍪'];
+const colorChoices=['#f28c7b','#f5b84f','#6dbb96','#68a9dd','#a184d8'];
+const shuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+function speak(text,onDone){if(!soundOn){if(onDone)onDone();return}const result=window.JorgeVoice.say(text,{rate:.82,pitch:1.08,onEnd:onDone,onError:()=>{if(onDone)onDone()}});if(!result.ok&&onDone)setTimeout(onDone,500)}
+function tone(ok=true){if(!soundOn)return;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const ctx=new C();const notes=ok?[660,790,990]:[230,180];notes.forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type=ok?'sine':'triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,ctx.currentTime+i*.1);g.gain.exponentialRampToValueAtTime(ok?.12:.07,ctx.currentTime+i*.1+.02);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+i*.1+.17);o.connect(g);g.connect(ctx.destination);o.start(ctx.currentTime+i*.1);o.stop(ctx.currentTime+i*.1+.18)});setTimeout(()=>ctx.close(),700)}catch(e){}}
+$('soundToggle').addEventListener('click',()=>{soundOn=!soundOn;$('soundToggle').textContent=soundOn?'🔊':'🔇';$('soundToggle').setAttribute('aria-pressed',String(soundOn));if(!soundOn){window.JorgeVoice.stop();$('listenStatus').textContent='Sonido desactivado.'}else speak('Sonido activado')});
+
+function svgArt(type){
+ const common='stroke-linecap="round" stroke-linejoin="round"';
+ const art={
+ plane:`<svg viewBox="0 0 160 140" class="doodle"><defs><linearGradient id="pl" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#9ed8f6"/></linearGradient></defs><ellipse cx="80" cy="119" rx="55" ry="8" fill="#bdd8ed" opacity=".5"/><path d="M23 76 Q30 62 61 64 L126 72 Q142 74 142 84 Q142 94 124 94 L62 91 Q34 91 23 82Z" fill="url(#pl)" stroke="#5489b8" stroke-width="3"/><path d="M65 66 79 32 Q84 24 91 31 L105 71Z" fill="#f2a45e" stroke="#c87850" stroke-width="3"/><path d="M66 88 83 112 Q88 118 95 111 L105 91Z" fill="#ec8b70" stroke="#c87850" stroke-width="3"/><path d="M37 73 Q47 51 55 54 L61 67Z" fill="#5b9dde"/><circle cx="117" cy="82" r="4" fill="#315c87"/><path d="M19 48 Q31 37 43 48 M8 59 Q20 48 31 59" fill="none" stroke="#f5c260" stroke-width="4" ${common}/></svg>`,
+ elephant:`<svg viewBox="0 0 160 140" class="doodle"><ellipse cx="80" cy="119" rx="50" ry="7" fill="#c7dcea"/><circle cx="53" cy="70" r="30" fill="#8fb8d9" stroke="#5d8fb9" stroke-width="3"/><circle cx="108" cy="70" r="30" fill="#8fb8d9" stroke="#5d8fb9" stroke-width="3"/><ellipse cx="80" cy="83" rx="39" ry="37" fill="#a9cce5" stroke="#5d8fb9" stroke-width="3"/><path d="M70 98 Q58 124 77 124 Q91 123 87 103" fill="#a9cce5" stroke="#5d8fb9" stroke-width="5" ${common}/><ellipse cx="67" cy="76" rx="4" ry="6" fill="#31445d"/><ellipse cx="93" cy="76" rx="4" ry="6" fill="#31445d"/><circle cx="68" cy="74" r="1.5" fill="white"/><circle cx="94" cy="74" r="1.5" fill="white"/><ellipse cx="80" cy="91" rx="9" ry="5" fill="#e58c9a"/><path d="M74 100 Q80 106 87 100" fill="none" stroke="#744f66" stroke-width="2.5" ${common}/><path d="M59 45 Q80 27 101 45" fill="none" stroke="#7da9cc" stroke-width="5" ${common}/></svg>`,
+ magnet:`<svg viewBox="0 0 160 140" class="doodle"><ellipse cx="80" cy="117" rx="43" ry="7" fill="#c7dcea"/><path d="M45 43 L45 78 Q45 111 80 111 Q115 111 115 78 L115 43 L89 43 L89 78 Q89 85 80 85 Q71 85 71 78 L71 43Z" fill="#ef6b76" stroke="#b94d63" stroke-width="4"/><path d="M45 43 L71 43 L71 60 L45 60Z" fill="#fff" stroke="#d7e1ef" stroke-width="2"/><path d="M89 43 L115 43 L115 60 L89 60Z" fill="#fff" stroke="#d7e1ef" stroke-width="2"/><path d="M52 31 Q79 15 108 31" fill="none" stroke="#f4c45d" stroke-width="4" ${common}/><circle cx="51" cy="26" r="4" fill="#f4c45d"/><circle cx="109" cy="26" r="4" fill="#f4c45d"/></svg>`,
+ bear:`<svg viewBox="0 0 160 140" class="doodle"><ellipse cx="80" cy="120" rx="48" ry="7" fill="#c7dcea"/><circle cx="54" cy="46" r="19" fill="#b98763" stroke="#8e634b" stroke-width="3"/><circle cx="106" cy="46" r="19" fill="#b98763" stroke="#8e634b" stroke-width="3"/><ellipse cx="80" cy="82" rx="38" ry="39" fill="#c99770" stroke="#8e634b" stroke-width="3"/><ellipse cx="80" cy="96" rx="20" ry="14" fill="#f5d8b9"/><circle cx="67" cy="75" r="4" fill="#493b3b"/><circle cx="94" cy="75" r="4" fill="#493b3b"/><ellipse cx="80" cy="89" rx="6" ry="4" fill="#493b3b"/><path d="M72 99 Q80 106 88 99" fill="none" stroke="#8b5960" stroke-width="2.5" ${common}/><path d="M63 51 Q80 36 97 51" fill="none" stroke="#e8bd95" stroke-width="5" ${common}/></svg>`,
+ grapes:`<svg viewBox="0 0 160 140" class="doodle"><ellipse cx="80" cy="122" rx="38" ry="6" fill="#c7dcea"/><path d="M78 33 Q88 21 100 28 Q91 38 80 38" fill="#4b9a69" stroke="#347b50" stroke-width="2"/><path d="M81 34 Q67 22 55 30 Q64 43 79 39" fill="#65b87b" stroke="#347b50" stroke-width="2"/><g fill="#8d72c9" stroke="#6855a5" stroke-width="2"><circle cx="80" cy="53" r="17"/><circle cx="61" cy="72" r="17"/><circle cx="99" cy="72" r="17"/><circle cx="71" cy="92" r="17"/><circle cx="91" cy="92" r="17"/><circle cx="81" cy="111" r="14"/></g><g fill="#c9bdf1"><circle cx="74" cy="47" r="4"/><circle cx="55" cy="66" r="4"/><circle cx="93" cy="66" r="4"/><circle cx="65" cy="86" r="4"/></g></svg>`
+ };
+ return art[type]||'';
+}
+function setHome(){ $('homeScreen').style.display='block';$('gameScreen').style.display='none';window.JorgeVoice.stop(); }
+function start(level){currentLevel=level;round=0;stars=0;nameProgress=0;totalRounds=level==='mix'?7:(level==='name'?1:5);$('homeScreen').style.display='none';$('gameScreen').style.display='block';$('completePanel').classList.remove('show');$('playPanel').classList.remove('hidden');$('gameStars').textContent='0';$('gameTitle').textContent=level==='vowels'?'Mundo de las vocales':level==='numbers'?'Mundo de los números':level==='name'?'Mi nombre: JORGE':'Reto de campeones';$('gameSubtitle').textContent=level==='name'?'Vamos a ordenar las letras de tu nombre.':'¡Vamos con el primer reto!';renderRound();window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('[data-level]').forEach(b=>b.addEventListener('click',()=>start(b.dataset.level)));
+$('backHome').addEventListener('click',setHome);$('homeBtn').addEventListener('click',setHome);$('againBtn').addEventListener('click',()=>start(currentLevel));
+let listenSequenceActive=false;
+$('freeListen').addEventListener('click',()=>{
+ const status=$('listenStatus');
+ if(listenSequenceActive){window.JorgeVoice.stop();listenSequenceActive=false;status.textContent='Audio detenido. Puedes volver a escucharlo cuando quieras.';return}
+ if(!soundOn){status.textContent='Activa primero la bocina 🔊 de la parte superior.';return}
+ const sequence='Vamos a escuchar y repetir. Vocal A. A de avión. Vocal E. E de elefante. Vocal I. I de imán. Vocal O. O de oso. Vocal U. U de uvas. Ahora los números. Cero. Uno. Dos. Tres. Cuatro. Cinco. Seis. Siete. Ocho. Nueve. Diez. Ahora las letras de tu nombre. J de Jorge. O de Jorge. R de Jorge. G de Jorge. E de Jorge. JORGE.';
+ listenSequenceActive=true;
+ const result=window.JorgeVoice.say(sequence,{rate:.78,pitch:1.08,
+  onStart:()=>{status.textContent='🔊 Escucha con atención y repite después de cada sonido. Toca otra vez para detener.'},
+  onEnd:()=>{listenSequenceActive=false;status.textContent='¡Muy bien! Puedes escucharlo otra vez cuando quieras.'},
+  onError:()=>{listenSequenceActive=false;status.textContent='No se pudo reproducir la voz. Revisa el volumen y la voz en español de la tableta.'},
+  onStop:()=>{listenSequenceActive=false}
+ });
+ if(!result.ok){listenSequenceActive=false;status.textContent='Este navegador no ofrece lectura en voz alta. Prueba abrir el archivo en Chrome y revisa que la tableta tenga una voz en español instalada.'}
+});
+
+function setProgress(){const pct=Math.round((round/totalRounds)*100);$('progressLabel').textContent=`Reto ${Math.min(round+1,totalRounds)} de ${totalRounds}`;$('progressPercent').textContent=pct+'%';$('progressFill').style.width=pct+'%';}
+function renderRound(){answered=false;$('feedback').className='feedback';$('feedback').textContent='Toca una respuesta para continuar.';$('nextBtn').classList.remove('show');$('visualZone').innerHTML='';$('choiceZone').innerHTML='';setProgress();
+ let type=currentLevel==='mix'?['vowels','numbers','name'][round%3]:currentLevel;
+ if(type==='vowels')renderVowel();else if(type==='numbers')renderNumber();else renderName();
+}
+function renderVowel(){const item=vowels[round%vowels.length];currentTask={type:'vowels',correct:item.letter,item};$('taskKicker').textContent='Escucha y encuentra';$('taskTitle').textContent='¿Con qué vocal empieza?';$('taskSub').textContent='Mira el dibujo, escucha la palabra y toca la vocal inicial.';$('visualZone').innerHTML=`<div class="vowel-picture">${svgArt(item.icon)}</div><div class="word-tag">${item.word}</div>`;
+ let options=shuffle([item.letter,...shuffle(vowels.filter(v=>v.letter!==item.letter).map(v=>v.letter)).slice(0,2)]);$('choiceZone').innerHTML=`<div class="choices">${options.map(x=>`<button class="choice" data-choice="${x}" aria-label="Vocal ${x}">${x}</button>`).join('')}</div>`;
+ speak(`¿Con qué vocal empieza ${item.word.toLowerCase()}? ${item.word.toLowerCase()}.`);
+ $('choiceZone').querySelectorAll('.choice').forEach(b=>b.addEventListener('click',()=>choose(b,b.dataset.choice===item.letter,`${item.letter} de ${item.word.toLowerCase()}. ¡Muy bien!`)));
+}
+function renderNumber(){let n=Math.floor(Math.random()*11);let emoji=countEmojis[(round+Math.floor(Math.random()*countEmojis.length))%countEmojis.length];currentTask={type:'numbers',correct:String(n),n,emoji};$('taskKicker').textContent='Cuenta con atención';$('taskTitle').textContent='¿Cuántos hay?';$('taskSub').textContent=n===0?'Mira la canasta. ¿Hay algún objeto?':'Cuenta los objetos y elige el número correcto.';
+ if(n===0)$('visualZone').innerHTML=`<div class="object-tray"><div class="zero-message">¡No hay ninguno! 🧺</div></div>`;
+ else $('visualZone').innerHTML=`<div class="object-tray" aria-label="${n} objetos">${Array.from({length:n},(_,i)=>`<span class="count-object" style="animation-delay:${i*35}ms">${emoji}</span>`).join('')}</div>`;
+ let opts=shuffle([n,...shuffle(Array.from({length:11},(_,i)=>i).filter(x=>x!==n)).slice(0,2)]);$('choiceZone').innerHTML=`<div class="choices">${opts.map(x=>`<button class="choice" data-choice="${x}">${x}</button>`).join('')}</div>`;
+ speak(n===0?'No hay ningún objeto. ¿Cuántos hay? Cero.':`Cuenta los objetos. ¿Cuántos hay?`);
+ $('choiceZone').querySelectorAll('.choice').forEach(b=>b.addEventListener('click',()=>choose(b,b.dataset.choice===String(n),n===0?'¡Cero! No hay ninguno.':`¡${numberWords[n]}! Hay ${n}.`)));
+}
+function renderName(){currentTask={type:'name',correct:'JORGE'};nameProgress=0;const letters=shuffle(['J','O','R','G','E','A','M']);nameTiles=letters;usedNameTiles=[];$('taskKicker').textContent='Arma tu nombre';$('taskTitle').textContent='¡Vamos a formar JORGE!';$('taskSub').textContent='Toca las letras en el orden correcto. Empieza por la J.';
+ $('visualZone').innerHTML=`<div style="display:grid;place-items:center;gap:7px"><div style="font-size:42px">🧒⭐</div><div style="font-weight:1000;color:#7c6bb8;font-size:13px;letter-spacing:1px">ASÍ SE ESCRIBE TU NOMBRE</div></div>`;
+ $('choiceZone').innerHTML=`<div class="name-slots" id="nameSlots">${'JORGE'.split('').map(()=>'<div class="name-slot">?</div>').join('')}</div><div class="letter-tiles">${letters.map((x,i)=>`<button class="tile" data-index="${i}" aria-label="Letra ${x}">${x}</button>`).join('')}</div>`;
+ speak('Vamos a formar tu nombre. Jorge. Primero busca la J.');
+ $('choiceZone').querySelectorAll('.tile').forEach(b=>b.addEventListener('click',()=>namePick(b)));
+}
+function namePick(btn){if(answered)return;const index=Number(btn.dataset.index),letter=nameTiles[index],target='JORGE'[nameProgress];if(letter===target){btn.classList.add('used');usedNameTiles.push(index);const slot=$('nameSlots').children[nameProgress];slot.textContent=letter;slot.classList.add('filled');nameProgress++;tone(true);if(nameProgress===5){answered=true;stars++;updateStars();$('feedback').className='feedback good';$('feedback').textContent='🎉 ¡JORGE! ¡Escribiste tu nombre completo!';speak('¡Excelente, Jorge! ¡Formaste tu nombre completo!');$('nextBtn').classList.add('show')}else{$('feedback').className='feedback good';$('feedback').textContent=`¡Bien! La ${letter}. Ahora busca la ${'JORGE'[nameProgress]}.`;speak(`¡Muy bien! Ahora busca la letra ${'JORGE'[nameProgress]}.`)}}else{tone(false);btn.classList.add('wrong');setTimeout(()=>btn.classList.remove('wrong'),350);$('feedback').className='feedback bad';$('feedback').textContent=`Casi. Busca la letra ${target}.`;speak(`Inténtalo otra vez. Busca la ${target}.`)}}
+function choose(btn,correct,message){if(answered)return;if(correct){answered=true;btn.classList.add('correct');stars++;updateStars();$('feedback').className='feedback good';$('feedback').textContent='🌟 '+message;tone(true);speak(message);$('choiceZone').querySelectorAll('.choice').forEach(b=>b.disabled=true);$('nextBtn').classList.add('show')}else{btn.classList.add('wrong');tone(false);$('feedback').className='feedback bad';$('feedback').textContent='¡Buen intento! Vamos otra vez.';speak('Buen intento. Inténtalo otra vez.');setTimeout(()=>btn.classList.remove('wrong'),400)}}
+function updateStars(){$('gameStars').textContent=stars;let saved=totalStars;try{saved=Number(localStorage.getItem('jorgeAventuraStars')||totalStars)||0}catch(e){}$('starTotal').textContent=saved+stars;}
+$('repeatPrompt').addEventListener('click',()=>{if(!currentTask)return;if(currentTask.type==='vowels')speak(`¿Con qué vocal empieza ${currentTask.item.word.toLowerCase()}? ${currentTask.item.word.toLowerCase()}.`);else if(currentTask.type==='numbers')speak(currentTask.n===0?'No hay ningún objeto. Cuenta. Cero.':'Cuenta los objetos. ¿Cuántos hay?');else speak('Arma tu nombre. JORGE. Busca la siguiente letra.')});
+$('nextBtn').addEventListener('click',()=>{if(!answered)return;round++;if(round>=totalRounds){finish();return}renderRound()});
+function finish(){ $('playPanel').classList.add('hidden');$('completePanel').classList.add('show');$('progressLabel').textContent='¡Completado!';$('progressPercent').textContent='100%';$('progressFill').style.width='100%';$('completeText').textContent=`Ganaste ${stars} ${stars===1?'estrella':'estrellas'} en esta aventura. ¡Practicar te hace cada vez más grande!`;try{totalStars=(Number(localStorage.getItem('jorgeAventuraStars')||totalStars)||0)+stars;localStorage.setItem('jorgeAventuraStars',String(totalStars))}catch(e){totalStars+=stars}$('starTotal').textContent=totalStars;speak(`¡Felicidades Jorge! Ganaste ${stars} estrellas. ¡Eres un campeón!`);tone(true)}
+})();
+</script>
+
+<script>
+(()=>{
+'use strict';
+const el=id=>document.getElementById(id);
+const screen=el('writingScreen');
+if(!screen)return;
+let soundEnabled=true, mode='roads', taskIndex=0, activeSvg=null, activePaths=[], activeStroke=0, progressByStroke=[], drawing=false, pointerId=null, lastPoint=null, inkData='', demoFrame=null, currentDone=false;
+const roadDone=readList('jorgeWritingRoads');
+const numberDone=readList('jorgeWritingNumbers');
+const vowelDone=readList('jorgeWritingVowels');
+const nameDone=readList('jorgeWritingName');
+function readList(key){try{const v=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(v)?v:[]}catch(e){return[]}}
+function saveList(key,list){try{localStorage.setItem(key,JSON.stringify(list))}catch(e){}}
+function speakWrite(text){if(!soundEnabled)return;window.JorgeVoice.say(text,{rate:.84,pitch:1.08})}
+function playTone(good=true){if(!soundEnabled)return;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;const ctx=new AC();const seq=good?[523,659,784]:[220];seq.forEach((f,i)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='sine';osc.frequency.value=f;gain.gain.setValueAtTime(.0001,ctx.currentTime+i*.085);gain.gain.exponentialRampToValueAtTime(good?.09:.045,ctx.currentTime+i*.085+.018);gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+i*.085+.15);osc.connect(gain);gain.connect(ctx.destination);osc.start(ctx.currentTime+i*.085);osc.stop(ctx.currentTime+i*.085+.16)});setTimeout(()=>ctx.close(),600)}catch(e){}}
+function updateStars(){let total=0;try{total=Number(localStorage.getItem('jorgeAventuraStars')||0)||0}catch(e){}el('starTotal').textContent=total;}
+function levelStore(){return ({roads:[roadDone,'jorgeWritingRoads'],numbers:[numberDone,'jorgeWritingNumbers'],vowels:[vowelDone,'jorgeWritingVowels'],name:[nameDone,'jorgeWritingName']})[mode]||[roadDone,'jorgeWritingRoads']}
+function awardStar(id){const [list,key]=levelStore();if(!list.includes(id)){list.push(id);saveList(key,list);let total=0;try{total=Number(localStorage.getItem('jorgeAventuraStars')||0)||0;localStorage.setItem('jorgeAventuraStars',String(total+1))}catch(e){}updateStars();return true}return false}
+const roadTasks=[
+ {id:'linea',title:'Camino recto',sub:'Lleva el carrito hasta la bandera sin salirte del camino.',say:'Camino recto. Empieza en el punto verde y avanza derecho hasta la bandera.',d:'M 90 170 L 710 170'},
+ {id:'vertical',title:'Sube la montaña',sub:'Sigue el camino de abajo hacia arriba.',say:'Sube la montaña. Empieza abajo y sube despacito hasta la bandera.',d:'M 400 285 L 400 55'},
+ {id:'curva',title:'Curvas suaves',sub:'Sigue las curvas sin levantar el stylus.',say:'Curvas suaves. Sigue el camino que sube y baja como una lomita.',d:'M 85 235 C 170 235 160 85 285 85 S 405 245 505 245 S 625 95 715 95'},
+ {id:'olas',title:'Olas del mar',sub:'Haz que el carrito viaje por las olas.',say:'Olas del mar. Sube y baja siguiendo las olitas.',d:'M 85 170 C 145 70 205 70 265 170 S 385 270 445 170 S 565 70 625 170 S 685 245 715 170'},
+ {id:'zigzag',title:'Montañas en zigzag',sub:'Sube y baja por cada pico.',say:'Zigzag. Sube a la montaña y baja al valle, una y otra vez.',d:'M 85 265 L 205 75 L 325 265 L 445 75 L 565 265 L 715 75'},
+ {id:'resorte',title:'Resorte saltarín',sub:'Sigue todas las vueltas del resorte.',say:'Resorte saltarín. Sigue las vueltas redonditas sin prisa.',d:'M 85 170 C 105 85 155 85 175 170 S 245 255 265 170 S 335 85 355 170 S 425 255 445 170 S 515 85 535 170 S 605 255 625 170 S 685 100 715 170'},
+ {id:'esquinas',title:'Calles con esquinas',sub:'Dobla en cada esquina, sin cortar camino.',say:'Calles con esquinas. Avanza y gira en cada esquina.',d:'M 90 270 L 90 75 L 275 75 L 275 265 L 465 265 L 465 75 L 710 75'},
+ {id:'slalom',title:'Carrera de slalom',sub:'Pasa por las curvas como un carrito de carreras.',say:'Carrera de slalom. Esquiva las curvas de un lado al otro.',d:'M 85 245 C 165 70 260 70 340 245 C 420 325 515 325 600 245 C 640 165 675 125 715 125'}
+];
+const digitTasks=[
+ {id:'0',title:'Número cero',sub:'Da toda la vuelta y regresa al punto de inicio.',say:'Cero. Empieza arriba y da una vuelta completa, despacito.',strokes:['M 400 52 C 520 52 555 105 555 210 C 555 315 520 368 400 368 C 280 368 245 315 245 210 C 245 105 280 52 400 52']},
+ {id:'1',title:'Número uno',sub:'Empieza arriba y baja hasta el final.',say:'Uno. Empieza arriba, baja en diagonal un poquito y después baja derecho.',strokes:['M 330 112 L 410 55 L 410 355']},
+ {id:'2',title:'Número dos',sub:'Haz una curva, baja en diagonal y termina con una línea.',say:'Dos. Empieza arriba con una curva, baja en diagonal y termina abajo.',strokes:['M 270 115 C 285 32 495 30 530 120 C 558 198 415 245 270 345 L 545 345']},
+ {id:'3',title:'Número tres',sub:'Haz dos curvas, una arriba y otra abajo.',say:'Tres. Empieza arriba y haz una curva. Después otra curva para terminar abajo.',strokes:['M 280 92 C 390 25 535 65 500 155 C 485 195 440 207 395 210 C 500 207 550 275 505 335 C 455 398 330 370 275 325']},
+ {id:'4',title:'Número cuatro',sub:'Sigue los tres trazos en orden. El punto verde indica dónde comenzar cada uno.',say:'Cuatro. Primero baja en diagonal. Después haz una línea de lado y al final baja por la derecha.',strokes:['M 455 70 L 270 220','M 270 220 L 535 220','M 455 70 L 455 355']},
+ {id:'5',title:'Número cinco',sub:'Cruza arriba, baja y termina con una curva.',say:'Cinco. Empieza arriba, cruza, baja y haz una curva para terminar.',strokes:['M 525 65 L 300 65 L 285 190 C 385 145 540 175 530 278 C 520 382 355 390 280 320']},
+ {id:'6',title:'Número seis',sub:'Baja haciendo una curva y cierra la pancita.',say:'Seis. Empieza arriba, baja haciendo una curva y cierra la pancita.',strokes:['M 500 68 C 390 90 285 185 285 275 C 285 365 485 402 525 300 C 570 185 400 145 305 245']},
+ {id:'7',title:'Número siete',sub:'Haz una línea arriba y baja en diagonal.',say:'Siete. Empieza arriba, haz una línea de lado y baja en diagonal.',strokes:['M 270 70 L 550 70 L 370 355']},
+ {id:'8',title:'Número ocho',sub:'Haz una pancita arriba y otra abajo.',say:'Ocho. Haz una vuelta arriba y sigue sin levantar el stylus para hacer otra abajo.',strokes:['M 400 205 C 525 205 535 55 400 55 C 265 55 275 205 400 205 C 535 205 535 365 400 365 C 265 365 265 205 400 205']},
+ {id:'9',title:'Número nueve',sub:'Haz la vuelta de arriba y después baja.',say:'Nueve. Empieza arriba, da la vuelta y baja por el lado derecho.',strokes:['M 500 185 C 500 65 300 55 285 165 C 270 270 435 300 500 185 L 465 355']},
+ {id:'10',title:'Número diez · reto especial',sub:'Primero traza el uno. Después empieza el cero en su punto verde.',say:'Diez. Primero escribe el uno de la izquierda. Después haz el cero de la derecha.',strokes:['M 135 112 L 220 55 L 220 355','M 555 52 C 675 52 710 105 710 210 C 710 315 675 368 555 368 C 435 368 400 315 400 210 C 400 105 435 52 555 52']}
+];
+const vowelTasks=[
+ {id:'A',title:'Vocal A · mayúscula',sub:'Empieza abajo a la izquierda, sube a la punta y baja. Después cruza por el centro.',say:'A mayúscula. Sube hasta la punta, baja por el otro lado y haz la rayita del centro.',strokes:['M 245 350 L 400 65 L 555 350','M 315 235 L 485 235']},
+ {id:'E',title:'Vocal E · mayúscula',sub:'Baja por la línea larga. Después dibuja las tres líneas hacia la derecha.',say:'E mayúscula. Baja por la línea larga. Ahora haz una línea arriba, otra en medio y otra abajo.',strokes:['M 285 70 L 285 350','M 285 70 L 530 70','M 285 210 L 475 210','M 285 350 L 530 350']},
+ {id:'I',title:'Vocal I · mayúscula',sub:'Haz la línea de arriba, baja por el centro y termina con la línea de abajo.',say:'I mayúscula. Primero la rayita de arriba, luego baja por el centro y termina con la rayita de abajo.',strokes:['M 285 75 L 515 75','M 400 75 L 400 350','M 285 350 L 515 350']},
+ {id:'O',title:'Vocal O · mayúscula',sub:'Empieza arriba y da la vuelta completa sin levantar el stylus.',say:'O mayúscula. Empieza arriba y da una vuelta redondita hasta regresar al inicio.',strokes:['M 400 65 C 535 65 565 125 565 210 C 565 295 535 355 400 355 C 265 355 235 295 235 210 C 235 125 265 65 400 65']},
+ {id:'U',title:'Vocal U · mayúscula',sub:'Baja por un lado, da la vuelta por abajo y sube por el otro.',say:'U mayúscula. Baja por un lado, da la vuelta por abajo y sube por el otro lado.',strokes:['M 265 70 L 265 235 C 265 395 535 395 535 235 L 535 70']},
+ {id:'a',title:'Vocal a · minúscula',sub:'Haz la pancita redonda y después baja por la línea derecha.',say:'A pequeñita. Haz una pancita redonda y después baja por la línea de la derecha.',strokes:['M 400 95 C 315 95 275 155 275 220 C 275 295 330 335 400 315 C 465 297 485 230 485 180 C 485 130 450 95 400 95','M 485 95 L 485 350']},
+ {id:'e',title:'Vocal e · minúscula',sub:'Comienza por el centro, forma la pancita y cierra la vuelta.',say:'E pequeñita. Empieza en el centro, haz una curvita y completa la pancita.',strokes:['M 500 210 L 300 210 C 300 125 365 80 430 105 C 500 130 520 220 470 285 C 420 350 320 325 295 260']},
+ {id:'i',title:'Vocal i · minúscula',sub:'Baja por la línea y después coloca el puntito arriba.',say:'I pequeñita. Primero baja por la línea. Después haz su puntito arriba.',strokes:['M 400 155 L 400 350','M 400 78 C 420 78 425 108 400 112 C 375 108 380 78 400 78']},
+ {id:'o',title:'Vocal o · minúscula',sub:'Empieza arriba y sigue la vuelta redonda hasta regresar.',say:'O pequeñita. Empieza arriba y da una vuelta redonda.',strokes:['M 400 105 C 490 105 505 155 505 220 C 505 290 465 325 400 325 C 335 325 295 290 295 220 C 295 155 310 105 400 105']},
+ {id:'u',title:'Vocal u · minúscula',sub:'Baja por un lado, da la vuelta y sube por el otro.',say:'U pequeñita. Baja por un lado, da la vuelta y sube por el otro.',strokes:['M 295 130 L 295 245 C 295 355 505 355 505 245 L 505 130']}
+];
+const nameTasks=[
+ {id:'J',title:'La letra J',sub:'Empieza arriba, baja y termina con una curva hacia la izquierda.',say:'J de Jorge. Empieza arriba, baja derechito y haz una curvita hacia la izquierda.',strokes:['M 260 75 L 540 75 L 540 265 C 540 375 340 390 275 300']},
+ {id:'O',title:'La letra O',sub:'Da una vuelta completa para formar una O grande.',say:'O de Jorge. Empieza arriba y da una vuelta grande y redonda.',strokes:['M 400 65 C 535 65 565 125 565 210 C 565 295 535 355 400 355 C 265 355 235 295 235 210 C 235 125 265 65 400 65']},
+ {id:'R',title:'La letra R',sub:'Baja por la línea larga, forma la pancita y después baja en diagonal.',say:'R de Jorge. Primero baja por la línea larga. Haz la pancita y después la pierna en diagonal.',strokes:['M 285 350 L 285 70','M 285 75 C 500 35 535 210 285 220','M 320 220 L 535 350']},
+ {id:'G',title:'La letra G',sub:'Haz una vuelta grande y agrega la rayita del centro.',say:'G de Jorge. Haz una vuelta grande como una O que queda abierta. Después agrega su rayita.',strokes:['M 535 125 C 485 45 325 45 270 135 C 205 240 285 355 405 355 C 490 355 545 295 545 220','M 405 220 L 555 220 L 555 280']},
+ {id:'E',title:'La letra E',sub:'Baja por la línea larga y agrega tres líneas hacia la derecha.',say:'E de Jorge. Baja por la línea larga y haz tres rayitas hacia la derecha.',strokes:['M 290 70 L 290 350','M 290 70 L 530 70','M 290 210 L 485 210','M 290 350 L 530 350']},
+ {id:'word',title:'¡Ahora escribe JORGE!',sub:'Traza las cinco letras en orden para completar tu nombre.',say:'Ahora vamos a escribir tu nombre completo. J, O, R, G, E. ¡JORGE!',strokes:['M 150 90 L 40 90 L 40 270 C 40 350 150 365 150 285','M 275 90 C 340 90 350 145 350 215 C 350 285 340 350 275 350 C 210 350 195 285 195 215 C 195 145 210 90 275 90','M 405 350 L 405 90','M 405 95 C 520 60 535 220 405 220','M 425 220 L 520 350','M 775 135 C 735 60 650 70 610 150 C 570 250 630 350 700 350 C 765 350 790 285 780 220','M 700 220 L 780 220 L 780 275','M 855 90 L 855 350','M 855 90 L 970 90','M 855 220 L 950 220','M 855 350 L 970 350'],compact:true}
+];
+function currentTasks(){return ({roads:roadTasks,numbers:digitTasks,vowels:vowelTasks,name:nameTasks})[mode]||roadTasks}
+function setMenuVisibility(){el('writeMenu').classList.remove('w-hidden');el('writePlay').classList.add('w-hidden');el('writeComplete').classList.add('w-hidden');updateMenuProgress()}
+function updateMenuProgress(){[[roadDone,roadTasks,'roadCount','roadMiniFill'],[numberDone,digitTasks,'numberCount','numberMiniFill'],[vowelDone,vowelTasks,'vowelCount','vowelMiniFill'],[nameDone,nameTasks,'nameCount','nameMiniFill']].forEach(([done,tasks,count,fill])=>{el(count).textContent=`${done.length} de ${tasks.length}`;el(fill).style.width=`${Math.min(100,done.length/tasks.length*100)}%`})}
+function openWriting(){el('homeScreen').style.display='none';el('gameScreen').style.display='none';screen.style.display='block';setMenuVisibility();window.scrollTo({top:0,behavior:'smooth'});speakWrite('Hola Jorge. Tenemos cuatro niveles: caminos, números, vocales y tu nombre. Puedes usar tu dedo o tu lápiz de la tableta.');}
+function backHome(){cancelDemo();window.JorgeVoice.stop();screen.style.display='none';el('homeScreen').style.display='block';el('gameScreen').style.display='none';window.scrollTo({top:0,behavior:'smooth'});}
+function backMenu(){cancelDemo();window.JorgeVoice.stop();setMenuVisibility();}
+function startMode(which){mode=which;taskIndex=0;el('writeMenu').classList.add('w-hidden');el('writeComplete').classList.add('w-hidden');el('writePlay').classList.remove('w-hidden');renderTask();window.scrollTo({top:0,behavior:'smooth'});}
+function modeInfo(){return ({
+ roads:{title:'Nivel 1 · Caminos y formas',subtitle:'Prepara tu mano siguiendo recorridos',noun:'Camino',instruction:'Empieza en el punto verde y llega a la bandera',feedback:'Empieza en el punto verde y sigue el camino.',demo:'Mira cómo el carrito sigue el camino.',completeTitle:'¡Completaste todos los caminos!',completeText:'Recorriste 8 caminos diferentes. Tu mano practicó líneas, curvas y giros.',voice:'¡Terminaste todos los caminos! Ahora puedes practicar los números.',next:'numbers'},
+ numbers:{title:'Nivel 2 · Números',subtitle:'Traza del cero al diez',noun:'Número',instruction:'Sigue el trazo desde el punto verde',feedback:'Empieza en el punto verde y sigue el número.',demo:'Mira cómo se traza este número.',completeTitle:'¡Terminaste los números!',completeText:'Terminaste del cero al diez. ¡Has practicado muchos movimientos nuevos!',voice:'¡Terminaste los números! Ahora puedes practicar las vocales.',next:'vowels'},
+ vowels:{title:'Nivel 3 · Las vocales',subtitle:'Mayúsculas y minúsculas',noun:'Vocal',instruction:'Sigue los trazos en el orden de los puntos verdes',feedback:'Sigue el primer trazo desde el punto verde.',demo:'Mira cómo se escribe esta vocal.',completeTitle:'¡Completaste las vocales!',completeText:'Practicaste las cinco vocales en mayúscula y minúscula. ¡Ya conoces sus movimientos!',voice:'¡Terminaste las vocales! Ahora puedes practicar las letras de tu nombre.',next:'name'},
+ name:{title:'Nivel 4 · Mi nombre',subtitle:'Las letras de JORGE',noun:'Letra',instruction:'Traza cada letra siguiendo los puntos verdes',feedback:'Empieza en el punto verde y sigue la letra.',demo:'Mira cómo se escribe esta letra.',completeTitle:'¡Escribiste JORGE!',completeText:'Practicaste las letras de tu nombre y completaste JORGE. ¡Qué gran logro!',voice:'¡Ya escribiste tu nombre, Jorge! ¡Excelente trabajo!',next:null}
+})[mode]||null;}
+function svgPoint(evt){const pt=activeSvg.createSVGPoint();pt.x=evt.clientX;pt.y=evt.clientY;const q=pt.matrixTransform(activeSvg.getScreenCTM().inverse());return{x:q.x,y:q.y}}
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function samples(path,from,to,step=5){const out=[];for(let s=from;s<=to;s+=step){const p=path.getPointAtLength(s);out.push({x:p.x,y:p.y,s})}if(out.length===0||out[out.length-1].s<to){const p=path.getPointAtLength(to);out.push({x:p.x,y:p.y,s:to})}return out}
+function nearest(path,p,from,to){let best={d:Infinity,s:from};for(const q of samples(path,from,to,5)){const d=dist(p,q);if(d<best.d)best={d,s:q.s}}return best}
+function svgDecoration(task,isRoad){let deco='';
+  if(isRoad){deco=`<rect x="0" y="0" width="800" height="340" fill="#f4faff"/><path d="M0 292 Q110 270 205 292 T400 292 T600 292 T800 292 V340 H0Z" fill="#e3f4e7"/><g fill="#d6e9f8" opacity=".9"><circle cx="140" cy="54" r="19"/><circle cx="162" cy="49" r="25"/><circle cx="188" cy="56" r="17"/><circle cx="650" cy="42" r="18"/><circle cx="675" cy="49" r="24"/><circle cx="699" cy="43" r="17"/></g>`}
+  else{deco=`<rect x="0" y="0" width="800" height="420" fill="#f8fbff"/><circle cx="95" cy="75" r="42" fill="#eaf4ff"/><circle cx="700" cy="340" r="52" fill="#eef8f2"/><text x="400" y="395" text-anchor="middle" font-size="19" font-weight="900" fill="#9aaac0">SIGUE LOS PUNTITOS</text>`}
+  return deco;
+}
+function flagAt(pt){return `<g transform="translate(${pt.x-2} ${pt.y-5})"><path d="M0 0 V-50" stroke="#52647e" stroke-width="7" stroke-linecap="round"/><path d="M2 -49 H53 V-20 H2Z" fill="#fff" stroke="#52647e" stroke-width="3"/><path d="M2 -49 H28 V-34 H2Z M28 -34 H53 V-20 H28Z" fill="#52647e"/></g>`}
+function renderTask(){cancelDemo();drawing=false;pointerId=null;lastPoint=null;inkData='';currentDone=false;activeStroke=0;progressByStroke=[];
+ const task=currentTasks()[taskIndex];const total=currentTasks().length;const info=modeInfo();el('writeLevelTitle').textContent=info.title;el('writeLevelSubtitle').textContent=info.subtitle;el('writeTaskCount').textContent=`${info.noun} ${taskIndex+1} de ${total}`;el('writeTaskPercent').textContent='0%';el('writeProgressFill').style.width='0%';el('writeInstruction').textContent=info.instruction;el('writePromptTitle').textContent=task.title;el('writePromptSub').textContent=task.sub;el('writeFeedback').className='w-feedback';el('writeFeedback').textContent=info.feedback;el('writeNext').disabled=true;el('writeNext').textContent=taskIndex===total-1?'Terminar nivel ✓':'Continuar →';
+ const vb=mode==='roads'?'0 0 800 340':(mode==='name'&&task.compact?'0 0 1000 420':'0 0 800 420');const paths=mode==='roads'?[task.d]:task.strokes;
+ let svg=`<defs><marker id="wArrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#e3a443"/></marker></defs>${svgDecoration(task,mode==='roads')}`;
+ if(mode==='roads'){
+   svg+=`<text x="40" y="38" class="board-label">SALIDA</text><text x="760" y="38" text-anchor="end" class="board-label">META</text>`;
+ }
+ paths.forEach((d,i)=>{svg+=`<path class="guide-edge" id="edge${i}" d="${d}"/><path class="${mode==='roads'?'road-fill':'guide-fill'}" id="fill${i}" d="${d}"/><path class="${mode==='roads'?'road-center':'guide-center'}" id="guide${i}" d="${d}" marker-end="url(#wArrow)"/>`;});
+ svg+=`<path id="traceInk" class="ink" d=""/>`;
+ paths.forEach((d,i)=>{svg+=`<g id="startMark${i}"><circle class="start-pulse" cx="0" cy="0" r="20"/><circle cx="0" cy="0" r="6" fill="#fff"/></g>`;});
+ svg+=`<g id="endMark"><circle class="end-dot" cx="0" cy="0" r="13"/><path d="M-6 0 L-1 5 L8 -6" fill="none" stroke="#e39b42" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g><circle id="demoDot" class="demo-dot" cx="0" cy="0" r="13" opacity="0"/>`;
+ if(mode==='roads')svg+=`<g id="carArt" transform="translate(35 268)"><rect x="0" y="-12" width="68" height="27" rx="11" fill="#f28b65" stroke="#bb5b4c" stroke-width="3"/><path d="M14 -12 L25 -28 H48 L59 -12" fill="#93d3f1" stroke="#bb5b4c" stroke-width="3"/><circle cx="17" cy="17" r="8" fill="#35445c"/><circle cx="53" cy="17" r="8" fill="#35445c"/><circle cx="17" cy="17" r="3" fill="#fff"/><circle cx="53" cy="17" r="3" fill="#fff"/></g>`;
+ activeSvg=el('traceBoard');activeSvg.setAttribute('viewBox',vb);activeSvg.classList.toggle('compact',!!task.compact);activeSvg.innerHTML=svg;activePaths=paths.map((_,i)=>el('guide'+i));
+ paths.forEach((_,i)=>{const len=activePaths[i].getTotalLength();const st=activePaths[i].getPointAtLength(0);progressByStroke[i]=0;const g=el('startMark'+i);g.setAttribute('transform',`translate(${st.x} ${st.y})`);g.style.opacity=i===0?'1':'.25';});
+ const last=activePaths[0].getPointAtLength(activePaths[0].getTotalLength()*.96);el('endMark').setAttribute('transform',`translate(${last.x} ${last.y})`);
+ updateBoardMarkers();
+ activeSvg.onpointerdown=onPointerDown;activeSvg.onpointermove=onPointerMove;activeSvg.onpointerup=onPointerUp;activeSvg.onpointercancel=onPointerUp;activeSvg.oncontextmenu=e=>e.preventDefault();
+ speakWrite(task.say);
+}
+function updateBoardMarkers(){if(!activePaths.length)return;activePaths.forEach((path,i)=>{const edge=el('edge'+i),fill=el('fill'+i),guide=el('guide'+i),start=el('startMark'+i);if(i<activeStroke){edge.classList.add('done');fill.classList.add('done');guide.classList.add('done');start.style.opacity='.3'}else if(i===activeStroke){start.style.opacity='1'}else{start.style.opacity='.25'}});}
+function setWriteProgress(){const paths=activePaths;let total=0,done=0;paths.forEach((p,i)=>{const len=p.getTotalLength();total+=len;done+=Math.min(progressByStroke[i],len)});const pct=total?Math.round(done/total*100):0;el('writeTaskPercent').textContent=pct+'%';el('writeProgressFill').style.width=pct+'%';}
+function onPointerDown(e){if(currentDone||activeStroke>=activePaths.length)return;if(e.pointerType==='mouse'&&e.button!==0)return;e.preventDefault();cancelDemo();const p=svgPoint(e);const path=activePaths[activeStroke],len=path.getTotalLength();const near=nearest(path,p,0,Math.min(len*.22,260));if(progressByStroke[activeStroke]===0&&near.d>112){el('writeFeedback').className='w-feedback tip';el('writeFeedback').textContent='Busca el punto verde para comenzar. ¡Tú puedes!';return;}drawing=true;pointerId=e.pointerId;try{activeSvg.setPointerCapture(pointerId)}catch(err){}lastPoint=p;inkData+=`${inkData?' ':''}M ${p.x.toFixed(1)} ${p.y.toFixed(1)}`;el('traceInk').setAttribute('d',inkData);measurePoint(p);}
+function onPointerMove(e){if(!drawing||e.pointerId!==pointerId)return;e.preventDefault();const p=svgPoint(e);const prev=lastPoint||p;const distance=dist(prev,p);const count=Math.max(1,Math.ceil(distance/12));const strokeAtStart=activeStroke;for(let k=1;k<=count;k++){if(activeStroke!==strokeAtStart)break;const q={x:prev.x+(p.x-prev.x)*k/count,y:prev.y+(p.y-prev.y)*k/count};measurePoint(q);}inkData+=` L ${p.x.toFixed(1)} ${p.y.toFixed(1)}`;el('traceInk').setAttribute('d',inkData);lastPoint=p;}
+function measurePoint(p){if(activeStroke>=activePaths.length)return;const path=activePaths[activeStroke],len=path.getTotalLength(),cur=progressByStroke[activeStroke];const from=Math.max(0,cur-22),to=Math.min(len,Math.max(cur+155,180));const found=nearest(path,p,from,to);if(found.d<82&&found.s>cur){progressByStroke[activeStroke]=Math.min(len,found.s);setWriteProgress();if(progressByStroke[activeStroke]>=len*.91){completeStroke();}}}
+function onPointerUp(e){if(!drawing)return;if(e&&pointerId!==null&&e.pointerId!==pointerId)return;drawing=false;pointerId=null;lastPoint=null;}
+function completeStroke(){if(activeStroke>=activePaths.length)return;progressByStroke[activeStroke]=activePaths[activeStroke].getTotalLength();const edge=el('edge'+activeStroke),fill=el('fill'+activeStroke),guide=el('guide'+activeStroke);edge.classList.add('done');fill.classList.add('done');guide.classList.add('done');playTone(true);activeStroke++;if(activeStroke<activePaths.length){drawing=false;pointerId=null;lastPoint=null;el('writeFeedback').className='w-feedback good';el('writeFeedback').textContent='¡Muy bien! Ahora sigue el siguiente punto verde.';el('writeInstruction').textContent=`Trazo ${activeStroke+1} de ${activePaths.length}`;updateBoardMarkers();speakWrite('¡Muy bien! Ahora busca el siguiente punto verde.');setWriteProgress();}else{setWriteProgress();finishTask();}}
+function finishTask(){if(currentDone)return;currentDone=true;const task=currentTasks()[taskIndex];const first=awardStar(task.id);el('writeFeedback').className='w-feedback good';el('writeFeedback').textContent=first?'🌟 ¡Lo lograste! Ganaste una estrella.':'¡Lo lograste! Puedes practicar otra vez cuando quieras.';el('writeInstruction').textContent='¡Muy bien!';el('writeNext').disabled=false;playTone(true);speakWrite(mode==='roads'?'¡Llegaste a la meta! Excelente recorrido.':mode==='numbers'?'¡Número terminado! Muy buen trabajo.':mode==='vowels'?'¡Vocal terminada! Muy bien.':'¡Letra terminada! Muy bien.');}
+function clearTrace(){if(currentDone)return;drawing=false;pointerId=null;lastPoint=null;inkData='';el('traceInk').setAttribute('d','');activeStroke=0;progressByStroke=progressByStroke.map(()=>0);activePaths.forEach((_,i)=>{el('edge'+i).classList.remove('done');el('fill'+i).classList.remove('done');el('guide'+i).classList.remove('done')});updateBoardMarkers();setWriteProgress();const info=modeInfo();el('writeFeedback').className='w-feedback';el('writeFeedback').textContent='No pasa nada. Inténtalo otra vez desde el punto verde.';el('writeInstruction').textContent=info.instruction;}
+function cancelDemo(){if(demoFrame){cancelAnimationFrame(demoFrame);demoFrame=null}const dot=el('demoDot');if(dot)dot.setAttribute('opacity','0')}
+function showDemo(){if(!activePaths.length)return;cancelDemo();const idx=Math.min(activeStroke,activePaths.length-1),path=activePaths[idx],len=path.getTotalLength(),dot=el('demoDot');speakWrite(modeInfo().demo);dot.setAttribute('opacity','1');const start=performance.now();const duration=Math.max(1800,Math.min(4200,len*2.2));function frame(now){const t=Math.min(1,(now-start)/duration);const p=path.getPointAtLength(len*t);dot.setAttribute('cx',p.x);dot.setAttribute('cy',p.y);if(t<1)demoFrame=requestAnimationFrame(frame);else{demoFrame=null;setTimeout(()=>dot.setAttribute('opacity','0'),500)}}demoFrame=requestAnimationFrame(frame)}
+function listenAgain(){const task=currentTasks()[taskIndex];speakWrite(task.say)}
+function nextTask(){if(!currentDone)return;cancelDemo();taskIndex++;if(taskIndex>=currentTasks().length){showLevelComplete();return}renderTask();}
+function showLevelComplete(){el('writePlay').classList.add('w-hidden');el('writeComplete').classList.remove('w-hidden');const info=modeInfo();const nextMode=info.next;el('writeCompleteIcon').textContent=({roads:'🏁',numbers:'🔢',vowels:'🌈',name:'🏆'})[mode];el('writeCompleteTitle').textContent=info.completeTitle;el('writeCompleteText').textContent=info.completeText;el('writeCompleteNext').textContent=nextMode?`Ir al nivel ${({numbers:2,vowels:3,name:4})[nextMode]} →`:'¡Terminé! Volver a los niveles';el('writeCompleteNext').onclick=()=>{if(nextMode)startMode(nextMode);else backMenu()};speakWrite(info.voice);}
+function replayTask(){renderTask()}
+el('openWriting').addEventListener('click',openWriting);
+el('writeBackHome').addEventListener('click',backHome);
+el('writeBackMenu').addEventListener('click',backMenu);
+el('launchRoads').addEventListener('click',()=>startMode('roads'));
+el('launchNumbers').addEventListener('click',()=>startMode('numbers'));
+el('launchVowels').addEventListener('click',()=>startMode('vowels'));
+el('launchName').addEventListener('click',()=>startMode('name'));
+el('writeListen').addEventListener('click',listenAgain);
+el('writeDemo').addEventListener('click',showDemo);
+el('writeClear').addEventListener('click',clearTrace);
+el('writeReplay').addEventListener('click',replayTask);
+el('writeNext').addEventListener('click',nextTask);
+el('writeCompleteMenu').addEventListener('click',backMenu);
+el('writeSound').addEventListener('click',()=>{soundEnabled=!soundEnabled;el('writeSound').textContent=soundEnabled?'🔊':'🔇';el('writeSound').setAttribute('aria-pressed',String(soundEnabled));if(!soundEnabled)window.JorgeVoice.stop();else speakWrite('Sonido activado')});
+updateMenuProgress();updateStars();
+})();
+</script>
+
+</body>
+</html>
